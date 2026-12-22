@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "id": "sqkkyzx-dingtalk-app",
+  "name": "钉钉告警",
+  "backend": true,
+  "executable": "gpx_dingtalk",
+  "info": {
+    "description": "通过钉钉互动卡片发送 Grafana 告警，并管理发送记录",
+    "author": { "name": "sqkkyzx" },
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "0.1.0",
+    "updated": "2026-12-22",
+    "keywords": ["alerting", "notifications", "dingtalk"]
+  },
+  "includes": [
+    {
+      "type": "page",
+      "name": "通知管理",
+      "path": "/a/sqkkyzx-dingtalk-app",
+      "role": "Admin",
+      "addToNav": true,
+      "defaultNav": true
+    }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=13.4.0",
+    "plugins": []
+  }
+}

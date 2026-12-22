@@ -1,0 +1,118 @@
+import { css } from '@emotion/css';
+import { GrafanaTheme2 } from '@grafana/data';
+
+export function getStyles(theme: GrafanaTheme2) {
+  return {
+    content: css({
+      display: 'grid',
+      gap: theme.spacing(3),
+      maxWidth: 1280,
+      minWidth: 0,
+    }),
+    panel: css({
+      display: 'grid',
+      gap: theme.spacing(2),
+      minWidth: 0,
+      padding: theme.spacing(2.5),
+      background: theme.colors.background.secondary,
+      border: '1px solid ' + theme.colors.border.weak,
+      borderRadius: theme.shape.radius.default,
+      '& h2, & h3, & p': { margin: 0 },
+    }),
+    row: css({
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: theme.spacing(1.5),
+    }),
+    grid: css({
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+      gap: theme.spacing(1, 3),
+      alignItems: 'start',
+    }),
+    fieldActions: css({
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: theme.spacing(1),
+      marginBottom: theme.spacing(2),
+    }),
+    stats: css({
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
+      gap: theme.spacing(2),
+    }),
+    metric: css({ fontSize: theme.typography.h2.fontSize, fontVariantNumeric: 'tabular-nums' }),
+    muted: css({ color: theme.colors.text.secondary }),
+    channel: css({
+      border: '1px solid ' + theme.colors.border.medium,
+      borderRadius: theme.shape.radius.default,
+      background: theme.colors.background.primary,
+      minWidth: 0,
+      '& > summary': {
+        padding: theme.spacing(1.5, 2),
+        fontWeight: theme.typography.fontWeightMedium,
+        cursor: 'pointer',
+        overflowWrap: 'anywhere',
+      },
+    }),
+    channelContent: css({ display: 'grid', gap: theme.spacing(2), padding: theme.spacing(0.5, 2, 2), minWidth: 0 }),
+    fieldset: css({ border: 0, padding: 0, margin: 0, minWidth: 0, display: 'grid', gap: theme.spacing(2) }),
+    previewHeading: css({ margin: 0, fontSize: theme.typography.h5.fontSize }),
+    previewCard: css({
+      display: 'grid',
+      gap: theme.spacing(1.5),
+      padding: theme.spacing(2),
+      background: theme.colors.background.secondary,
+      border: '1px solid ' + theme.colors.border.weak,
+      borderLeftWidth: 4,
+      borderRadius: theme.shape.radius.default,
+      minWidth: 0,
+      '&[data-preview-state="firing"]': { borderLeftColor: theme.colors.error.main },
+      '&[data-preview-state="resolved"]': { borderLeftColor: theme.colors.success.main },
+      '&[data-preview-state="review"]': { borderLeftColor: theme.colors.warning.main },
+      '& dl': {
+        display: 'grid',
+        gridTemplateColumns: 'max-content minmax(0, 1fr)',
+        margin: 0,
+        gap: theme.spacing(0.5, 1.5),
+      },
+      '& dt': { color: theme.colors.text.secondary },
+      '& dd': { margin: 0, overflowWrap: 'anywhere' },
+    }),
+    previewPayload: css({
+      minWidth: 0,
+      '& > summary': { cursor: 'pointer', marginBottom: theme.spacing(1) },
+    }),
+    recordDetails: css({
+      marginTop: theme.spacing(0.5),
+      overflowWrap: 'anywhere',
+      '& > summary': { cursor: 'pointer', color: theme.colors.text.secondary },
+      '& > code': { userSelect: 'all' },
+    }),
+    preview: css({
+      borderRadius: theme.shape.radius.default,
+      padding: theme.spacing(1.5),
+      margin: 0,
+      background: theme.colors.background.secondary,
+      overflow: 'auto',
+      whiteSpace: 'pre-wrap',
+      overflowWrap: 'anywhere',
+    }),
+    scroll: css({ overflow: 'auto', minWidth: 0 }),
+    table: css({
+      width: '100%',
+      borderCollapse: 'collapse',
+      textAlign: 'left',
+      '& th, & td': {
+        padding: theme.spacing(1.25, 1.5),
+        borderBottom: '1px solid ' + theme.colors.border.weak,
+        verticalAlign: 'top',
+      },
+      '& th, & time': { whiteSpace: 'nowrap' },
+      '& td:first-of-type': { minWidth: 190, overflowWrap: 'anywhere' },
+      '& td:last-of-type': { maxWidth: 310, overflowWrap: 'anywhere' },
+    }),
+  };
+}

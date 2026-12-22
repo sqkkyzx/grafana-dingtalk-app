@@ -1,0 +1,13 @@
+node_modules/
+dist/
+artifacts/
+coverage/
+.env
+.env.*
+.private/
+*.db
+*.db-*
+*.sqlite*
+*.log
+.DS_Store
+MANIFEST.txt
